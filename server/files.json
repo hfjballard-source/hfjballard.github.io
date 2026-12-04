@@ -23,10 +23,6 @@
   ],
   "adventures-ebook": [
     {
-      "label": "EPUB",
-      "path": "adventures/the-adventures-of-you.epub"
-    },
-    {
       "label": "PDF",
       "path": "adventures/the-adventures-of-you-ebook.pdf"
     }
