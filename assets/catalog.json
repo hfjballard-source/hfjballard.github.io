@@ -106,7 +106,7 @@
           "id": "adventures-ebook",
           "label": "Ebook",
           "kind": "ebook",
-          "detail": "EPUB + PDF",
+          "detail": "PDF downloads",
           "previewPrice": 5.99,
           "saleEnabled": true
         }
