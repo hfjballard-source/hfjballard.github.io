@@ -83,7 +83,7 @@
       "title": "The Name of the West",
       "cover": "images/thenameofthewestcover.webp",
       "eyebrow": "Explore the collection",
-      "description": "A story from the HFJ Ballard collection, ready for your next reading adventure.",
+      "description": "HFJ Ballard's definitive poetry collection. This book will periodically be updated with additional poetry, illustrations, and other content. Buy the ebook to get access to all of these updates as they happen.",
       "formats": [
         {
           "id": "west-ebook",
@@ -100,7 +100,7 @@
       "title": "The Adventures of You (And Us Too)",
       "cover": "images/theadventuresofyoucover.webp",
       "eyebrow": "Find your next read",
-      "description": "Make room on your digital bookshelf for another adventure.",
+      "description": "A whimsical imagining of a child's life.",
       "formats": [
         {
           "id": "adventures-ebook",
@@ -108,7 +108,7 @@
           "kind": "ebook",
           "detail": "EPUB + PDF",
           "previewPrice": 5.99,
-          "saleEnabled": false
+          "saleEnabled": true
         }
       ]
     },
