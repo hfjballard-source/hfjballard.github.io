@@ -43,4 +43,22 @@
        "text": "For {name},\nMay you never be a body that falls from the sky.",
       "x": 96, "y": 50, "size": 18 }
   }
+},
+"adventures-ebook": {
+  "signaturePage": "signing/The-Adventures-of-You-signature-page.pdf",
+  "placeholder": false,
+  "version": "signed-title-1",
+  "label": "Signed PDF",
+  "personalization": {
+    "fontPath": "fonts/Quentin.otf",
+    "text": "For {name},\nMay you find a new adventure every day of your life.",
+    "x": 60,
+    "y": 360,
+    "width": 270,
+    "height": 82,
+    "size": 16,
+    "minSize": 12,
+    "lineHeight": 1.3,
+    "align": "left"
+  }
 }
