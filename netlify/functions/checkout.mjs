@@ -1,6 +1,7 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { route, parse, allSkus, readCatalog, stripe, db, check, site, rateLimit } from '../../server/services.mjs';
 import { selectedSkus } from '../../server/logic.mjs';
-export const handler = route('POST', async event => {
+const handler = route('POST', async event => {
   await rateLimit(event, 'checkout', 15);
   const { items, requestId, newsletterOptIn } = parse(event), skus = allSkus();
   if (!/^[0-9a-f-]{36}$/i.test(requestId || '')) throw Object.assign(new Error('Please refresh your book bag.'), { status: 400 });
@@ -28,3 +29,6 @@ export const handler = route('POST', async event => {
   }, { idempotencyKey: `hfj-checkout-${requestId}` });
   return { url: session.url };
 });
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

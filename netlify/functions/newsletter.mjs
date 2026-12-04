@@ -1,6 +1,7 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { route, userEmail, rateLimit, parse, db, check, env, json } from '../../server/services.mjs';
 import { mailerLite } from '../../server/mailerlite.mjs';
-export async function handler(event) {
+async function handler(event) {
   if (!['GET', 'POST'].includes(event.httpMethod)) return json(405, { error: 'Method not allowed.' });
   return route(event.httpMethod, async event => {
     const email = await userEmail(event);
@@ -18,3 +19,6 @@ export async function handler(event) {
     return { subscribed: provider.subscribed(await provider.get(email)), pending: false, confirmationNeeded: row?.result === 'confirmation_needed' };
   })(event);
 }
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

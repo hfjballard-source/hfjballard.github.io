@@ -1,3 +1,4 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { stripe, db, check, allSkus, env, json } from '../../server/services.mjs';
 import { normalizeEmail, validEmail, paymentState } from '../../server/logic.mjs';
 async function fulfill(id, client, database) {
@@ -30,7 +31,7 @@ async function fulfill(id, client, database) {
     }));
   }
 }
-export async function handler(event) {
+async function handler(event) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed.' });
   const client = stripe(); let notification;
   try {
@@ -59,3 +60,6 @@ export async function handler(event) {
     return json(500, { error: 'Payment recording will be retried.' });
   }
 }
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

@@ -1,6 +1,7 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { route, parse, rateLimit, authClient } from '../../server/services.mjs';
 import { normalizeEmail, validEmail } from '../../server/logic.mjs';
-export const handler = route('POST', async event => {
+const handler = route('POST', async event => {
   const body = parse(event), email = normalizeEmail(body.email);
   if (!validEmail(email) || !['send', 'verify'].includes(body.action)) throw Object.assign(new Error('Enter a valid email address.'), { status: 400 });
   const client = authClient();
@@ -20,3 +21,6 @@ export const handler = route('POST', async event => {
   if (error || !data.session) throw Object.assign(new Error('That code is invalid or expired. Request a new code and try again.'), { status: 401 });
   return { token: data.session.access_token };
 });
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

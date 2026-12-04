@@ -1,8 +1,9 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { route, parse, userEmail, rateLimit, db, check, json, entitlements } from '../../server/services.mjs';
 import { editionItems, signedFiles } from '../../server/edition-services.mjs';
 import { placeholderPage, validateSigningTemplate } from '../../server/signing-pdf.mjs';
 import { dedicationName, nameFilePath, personalizationFont, privateUrl } from '../../server/personalization.mjs';
-export async function handler(event) {
+async function handler(event) {
   if(!['GET','POST'].includes(event.httpMethod))return json(405,{error:'Method not allowed.'});
   return route(event.httpMethod,async event=>{
     const email=await userEmail(event);
@@ -47,3 +48,6 @@ export async function handler(event) {
     return {signed:true,title:item.title,preview};
   })(event);
 }
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

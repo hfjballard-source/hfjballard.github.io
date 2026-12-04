@@ -1,7 +1,8 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { randomUUID } from 'node:crypto';
 import { db, check, env, json } from '../../server/services.mjs';
 import { mailerLite } from '../../server/mailerlite.mjs';
-export async function handler() {
+async function handler() {
   const database = db(), token = randomUUID(); let rows = [];
   try {
     const provider = mailerLite({ token: env('MAILERLITE_API_TOKEN'), groupId: env('MAILERLITE_GROUP_ID') });
@@ -17,3 +18,6 @@ export async function handler() {
     return json(500, { error: 'Newsletter synchronization will retry.' });
   }
 }
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

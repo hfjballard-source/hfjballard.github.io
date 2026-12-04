@@ -1,3 +1,4 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { route, parse, allSkus, readCatalog, db, check, rateLimit, userEmail } from '../../server/services.mjs';
 import { selectedSkus } from '../../server/logic.mjs';
@@ -10,7 +11,7 @@ function codeMatches(value) {
   const digest=text=>createHash('sha256').update(text).digest();
   return timingSafeEqual(digest(value.trim().toLowerCase()),digest(configured));
 }
-export const handler=route('POST',async event=>{
+const handler=route('POST',async event=>{
   await rateLimit(event,'giveaway-ip',15,60);
   const body=parse(event);
   if(!['check','redeem'].includes(body.action))throw fail('Please reopen the giveaway form.',400);
@@ -42,3 +43,6 @@ export const handler=route('POST',async event=>{
   }
   return {claimed:true,count:items.length,newsletterWarning};
 });
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

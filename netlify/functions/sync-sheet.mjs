@@ -1,9 +1,10 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { randomUUID } from 'node:crypto';
 import { GoogleAuth } from 'google-auth-library';
 import { db, env, check, json } from '../../server/services.mjs';
 import { sheetValues } from '../../server/logic.mjs';
 // Scheduled functions are invoked by Netlify, not from the customer's browser.
-export async function handler() {
+async function handler() {
   const database = db(), token = randomUUID(); let orders = [];
   try {
     orders = check(await database.rpc('claim_store_sheet_rows', { p_token: token }));
@@ -30,3 +31,6 @@ export async function handler() {
     return json(500, { error: 'Spreadsheet synchronization will retry.' });
   }
 }
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);

@@ -1,6 +1,7 @@
+import { withLambda } from '@netlify/aws-lambda-compat';
 import { route, readCatalog, allSkus, stripe } from '../../server/services.mjs';
 let cached;
-export const handler = route('GET', async () => {
+const handler = route('GET', async () => {
   if (cached && cached.until > Date.now()) return cached.data;
   const catalog = readCatalog(), skus = allSkus(), client = stripe();
   await Promise.all(catalog.products.flatMap(product => product.formats.map(async format => {
@@ -13,3 +14,6 @@ export const handler = route('GET', async () => {
   })));
   cached = { until: Date.now() + 60000, data: catalog }; return catalog;
 });
+
+// Run the existing store handler on the modern Netlify Functions runtime.
+export default withLambda(handler);
